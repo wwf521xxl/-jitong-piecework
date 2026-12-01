@@ -1,5 +1,11 @@
 # 计件通 · 工厂计件生产管理系统
 
+> **关联仓库（Spring Boot 重构版）**：https://github.com/wwf521xxl/jitong-spring-core
+>
+> 同一套业务，后端用 Spring Boot 3.5 + JPA/Flyway 重写成生产版，补了合报状态机、幂等、29 个测试与 CI。
+> 分工：**接口契约与数据模型以重构版为准**（`springboot-core/src/main/resources/db/migration` 与 `/api/openapi.json`）；
+> **安卓端、本地 CA、Windows 交付与现场流程以本仓库为准**，重构版不含安卓源码。
+
 这个项目是我独立完成的一套工厂计件系统，从需求梳理、后端、前端、安卓端到现场部署和培训，都是我做的。
 
 它目前在一家 17 人左右的小型工厂实际使用，覆盖写真和亚克力两条产线。系统按 50 人以内的小型工厂场景设计，重点解决三件事：
@@ -154,9 +160,8 @@ flowchart LR
 
 ### 安卓
 
-- Java + WebView；
-- 原生扫码；
-- 首次配置服务器地址和证书；
+- Java **原生 View** + zxing 扫码（不是 WebView 容器）；
+- 首次配置服务器地址与证书，首配时下载并信任本地 CA；
 - 厂长端可以看统计、订单和完成订单。
 
 ---
